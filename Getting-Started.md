@@ -1,4 +1,4 @@
-# Setup
+## Setup
 
 If you haven't already, add Triad to your dependencies in your `build.gradle` file:
 
@@ -12,11 +12,11 @@ dependencies {
 }
 ```
 
-# A Triad Application
+## A Triad Application
 
 An application that uses Triad consists of a single `Activity` that extends `TriadActivity` and hosts all screens in the app. A screen then consists of a `Screen`, a `ScreenPresenter`, a `ScreenContainer` and a `View`.
 
-## Activity
+### Activity
 
 In the `Activity` class, all you need to do is define your initial screen, and create a main component:
 
@@ -35,7 +35,7 @@ public class MainActivity extends TriadActivity<MainComponent> {
 }
 ```
 
-## Screen
+### Screen
 
 The `Screen` class tells Triad what `ScreenPresenter` and which `View` to use:
 
@@ -54,7 +54,7 @@ public class MyScreen extends Screen<MyPresenter, MyContainer, MainComponent> {
 }
 ```
 
-## Presenter
+### Presenter
 
 The `Presenter` of a screen handles the logic and formats data for the `Container`. In this case, it manages the value of some counter:
 
@@ -84,7 +84,7 @@ class MyPresenter extends ScreenPresenter<MyPresenter, MyContainer> {
 ```
 The `onControlGained(...)` method is called when the `View` is inflated and attached to the window. Similarly, `onControlLost()` is called when the `View` has gone away.
 
-## Container
+### Container
 
 The `Container` class is an `interface` with which the `Presenter` can communicate. It contains all methods the `Presenter` needs to pass data to the `View`:
 
@@ -95,7 +95,7 @@ interface MyContainer extends ScreenContainer<MyPresenter, MyContainer> {
 }
 ```
 
-## View
+### View
 
 The `View` class is shown to the user and displays the data it receives from the `Presenter` through the `Container` `interface`. It also passes any user interaction to the `Presenter`:
 
