@@ -1,23 +1,24 @@
-The `Presenter` is the class that handles logic en passes data to the `View` via the `Container` interface. When used as a screen, the `ScreenPresenter` class must be used.
+The `Presenter` is the class that handles logic en passes data to the `View` via the `Container` interface.
 
 ### Lifecycle
 
-A `Presenter` instance is a singleton instance in its screen scope, meaning it will survive events such as orientation changes. it can thus be used for both the portrait and landscape views. The lifecycle of the `Presenter` consists of only two methods:
+A `Presenter` instance is a singleton instance in its screen scope, meaning it will survive events such as orientation changes. It can thus be used for both the portrait and landscape views. The lifecycle of the `Presenter` consists of only two methods:
 
- - `onControlGained(Container)` - When the `View` is attached to the window
+ - `onControlGained(Container)` - When the `View` is attached to the window;
  - `onControlLost()` - When the `View` has gone away.
 
 ### The Container
 
-The `Presenter` communicates with the `View` using the `Container` interface. It is therefore possible to create two separate `View` classes for portrait and landscape, managed by one and the same `Presenter` instance.
-The `Container` instance passed into `onControlGained(Container)` is guaranteed to be non-`null`. The `getContainer()` method however isn't. This method will return `null` before `onControlGained(Container)` is called, and after `onControlLost()` is called.
+The `Presenter` communicates with the `View` using the `Container` interface. It is therefore possible to create two separate `View` classes for portrait and landscape, managed by one and the same `Presenter` instance. Optionally, you can use the `View` directly instead of the interace, but best practices suggest you use an interface.
+
+You can get a hold of the `Container` using `container()`, which returns an `Optional` instance similar to [Guava's Optional](https://code.google.com/p/guava-libraries/wiki/UsingAndAvoidingNullExplained). This instance contains a reference to the `Container` if and only if it is called between `onControlGained(...)` and `onControlLost()`. It is therefore wise to check whether `container().isPresent()` returns `true`, before accessing the instance with `container().get()`.
 
 ### Counter example
 
 A simple `Presenter` class which keeps track of a counter is given below:
 
 ```java
-class CounterPresenter extends ScreenPresenter<CounterPresenter, CounterContainer> {
+class CounterPresenter extends Presenter<ActivityComponent, MyContainer> {
 
   private int mCounter;
 
@@ -31,13 +32,13 @@ class CounterPresenter extends ScreenPresenter<CounterPresenter, CounterContaine
   }
 
   public void onIncrementButtonClicked() {
-    if (getContainer() == null) {
+    if (!container().isPresent()) {
       /* Fail-safe return. */
       return;
     }
 
     mCounter++;
-    getContainer().setCounterText(String.valueOf(mCounter));
+    container().get().setCounterText(String.valueOf(mCounter));
   }
 }
 ```
