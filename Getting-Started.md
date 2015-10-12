@@ -12,6 +12,8 @@ dependencies {
 }
 ```
 
+If your using `appcompat-v7`, add `compile 'com.nhaarman:triad-appcompat-v7:x.x.x'` as a dependency as well.
+
 ## A Triad Application
 
 An application that uses Triad consists of a single `Activity` that extends `TriadActivity` and hosts all screens in the app. A screen then consists of a `Screen`, a `ScreenPresenter`, a `ScreenContainer` and a `View`.
@@ -21,35 +23,43 @@ An application that uses Triad consists of a single `Activity` that extends `Tri
 In the `Activity` class, all you need to do is define your initial screen, and create a main component:
 
 ```java
-public class MainActivity extends TriadActivity<MainComponent> {
+public class MainActivity extends TriadActivity<ApplicationComponent, ActivityComponent> {
 
   @Override
-  protected Screen<?, ?, MainComponent> createInitialScreen() {
-    return new MyScreen();
+  public void onCreate(final Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+
+    getTriad().startWith(new MyScreen());
   }
 
   @Override
-  protected MainComponent createMainComponent() {
-    return new MainComponent();
+  @NonNull
+  protected ActivityComponent createActivityComponent() {
+    return new ActivityComponent();
   }
 }
 ```
 
 ### Screen
 
-The `Screen` class tells Triad what `ScreenPresenter` and which `View` to use:
+The `Screen` class tells Triad what layout to use, and which presenters to instantiate:
 
 ```java
-public class MyScreen extends Screen<MyPresenter, MyContainer, MainComponent> {
+public class MyScreen extends Screen<ApplicationComponent> {
 
   @Override
   protected int getLayoutResId() {
     return R.layout.view_my;
   }
 
+  @NonNull
   @Override
-  protected MyPresenter createPresenter(MainComponent mainComponent) {
-    return new MyPresenter();
+  protected <P extends Presenter<?, ?>> Presenter<?, ?> createPresenter(@NonNull final Class<P> presenterClass) {
+    if (presenterClass.equals(MyPresenter.class)) {
+      return new MyPresenter();
+    }
+
+    throw new AssertionError("Unknown presenter class: " + presenterClass.getCanonicalName());
   }
 }
 ```
@@ -59,7 +69,7 @@ public class MyScreen extends Screen<MyPresenter, MyContainer, MainComponent> {
 The `Presenter` of a screen handles the logic and formats data for the `Container`. In this case, it manages the value of some counter:
 
 ```java
-class MyPresenter extends ScreenPresenter<MyPresenter, MyContainer> {
+class MyPresenter extends ScreenPresenter<ActivityComponent, MyContainer> {
 
   private int mCounter;
 
@@ -68,11 +78,11 @@ class MyPresenter extends ScreenPresenter<MyPresenter, MyContainer> {
   }
 
   @Override
-  public void onControlGained(MyContainer container) {
+  public void onControlGained(@NonNull final MyContainer container, @NonNull final ActivityComponent activityComponent) {
     container.setCounterText(String.valueOf(mCounter));
   }
 
-  public void onIncrementButtonClicked() {
+  void onIncrementButtonClicked() {
     if (getContainer() == null) {
       return;
     }
@@ -89,7 +99,7 @@ The `onControlGained(...)` method is called when the `View` is inflated and atta
 The `Container` class is an `interface` with which the `Presenter` can communicate. It contains all methods the `Presenter` needs to pass data to the `View`:
 
 ```java
-interface MyContainer extends ScreenContainer<MyPresenter, MyContainer> {
+interface MyContainer extends Container {
 
   void setCounterText(String counterText);
 }
@@ -100,17 +110,17 @@ interface MyContainer extends ScreenContainer<MyPresenter, MyContainer> {
 The `View` class is shown to the user and displays the data it receives from the `Presenter` through the `Container` `interface`. It also passes any user interaction to the `Presenter`:
 
 ```java
-public class MyView extends RelativeLayoutContainer<MyPresenter, MyContainer> implements MyContainer {
+public class MyView extends RelativeLayoutContainer<ActivityComponent, MyPresenter, MyContainer> implements MyContainer {
 
   @InjectView(R.id.view_my_countertv)
   protected TextView mCounterTV;
 
   public MyView(Context context, AttributeSet attrs) {
-    super(context, attrs);
+    super(context, attrs, MyPresenter.class);
   }
 
   public MyView(Context context, AttributeSet attrs, int defStyleAttr) {
-    super(context, attrs, defStyleAttr);
+    super(context, attrs, defStyleAttr, MyPresenter.class);
   }
 
   @Override
@@ -125,7 +135,7 @@ public class MyView extends RelativeLayoutContainer<MyPresenter, MyContainer> im
 }
 ```
 
-These `View` classes get inflated by the Android system, after which Butter Knife injects the `View` components into it (hence the `@InjectView` and `@OnClick` annotations). This is done for you. What you need to do, is let the root of your layout file be defined by this `View`:
+These `View` classes get inflated by the Android system, after which Butter Knife injects the `View` components into it (hence the `@InjectView` and `@OnClick` annotations). This is done for you. The only thing you need to do, is let the root of your layout file be defined by this `View`:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
