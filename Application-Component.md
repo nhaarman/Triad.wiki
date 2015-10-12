@@ -1,46 +1,54 @@
-A `Presenter` may have dependencies that need to be passed into its constructor. The `main component` is a class which provides these dependencies. This class is completely defined yourself, and is the same for all your screens.
+A `Presenter` may have dependencies that need to be passed into its constructor. The _application component_ is a class which provides these dependencies. This class is completely defined yourself, and is the same for all your screens.
 
-For example, a common dependency is the `Flow` instance:
+For example, a common dependency is some repository instance:
 
 ```java
-public class MainComponent {
+public class ApplicationComponent {
 
-  private Flow mFlow;
+  @NonNull
+  private final MyRepository mMyRepository;
 
-  public MainComponent(Flow flow) {
-    mFlow = flow;
+  public MainComponent(@NonNull final MyRepository myRepository) {
+    mMyRepository = myRepository;
   }
 
-  public Flow flow() {
-    return mFlow;
+  public MyRepository myRepository() {
+    return mMyRepository;
   }
 }
 ```
 
-Your main `Activity` is responsible for creating this component, like so:
+Your `Application` class is responsible for creating this component, like so:
 
 ```java
-public class MainActivity extends TriadActivity<MainComponent> {
+public class MyApplication extends TriadAppliation<ApplicationComponent> {
 
+  @Nullable
+  private ApplicationComponent mApplicationComponent;
+
+  @NonNull
   @Override
-  protected MainComponent createMainComponent {
-    return new MainComponent(getFlow());
-  }
+  public ApplicationComponent getApplicationComponent() {
+    if (mApplicationComponent == null) {
+      mApplicationComponent = new ApplicationComponent(new MyRepository());
+    }
 
-  /* ... */
+    return mApplicationComponent;
+  }
 }
 ```
 
-The `createPresenter(...)` method of `Screen` then receives this instance:
+You can call `Screen.applicationComponent()` in the `createPresenter(...)` method to create a `Presenter` instance:
 
 ```java
-public class MyScreen extends Screen<MyPresenter, MyContainer, MainComponent> {
+public class MyScreen extends Screen<ApplicationComponent> {
 
+  @NonNull
   @Override
-  protected MyPresenter createPresenter(MainComponent mainComponent) {
-    return new MyPresenter(mainComponent.flow());
+  protected <P extends Presenter<?, ?>> Presenter<?, ?> createPresenter(@NonNull final Class<P> presenterClass) {
+    return new MyPresenter(activityComponent().myRepository());
   }
 }
 ```
 
-You can add any application wide dependency to your main component, or even use Dagger to inject your dependencies. For more information on using Dagger, see the [[Dagger|Using Dagger 2.0]] page.
+You can add any application wide dependency to your application component, or even use Dagger to inject your dependencies.
