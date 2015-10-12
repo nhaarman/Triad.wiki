@@ -4,7 +4,7 @@ The `Presenter` is the class that handles logic en passes data to the `View` via
 
 A `Presenter` instance is a singleton instance in its screen scope, meaning it will survive events such as orientation changes. It can thus be used for both the portrait and landscape views. The lifecycle of the `Presenter` consists of only two methods:
 
- - `onControlGained(Container)` - When the `View` is attached to the window;
+ - `onControlGained(Container, ActivityComponent)` - When the `View` is attached to the window;
  - `onControlLost()` - When the `View` has gone away.
 
 ### The Container
