@@ -83,12 +83,12 @@ class MyPresenter extends ScreenPresenter<ActivityComponent, MyContainer> {
   }
 
   void onIncrementButtonClicked() {
-    if (getContainer() == null) {
+    if (!container.isPresent()) {
       return;
     }
 
     mCounter++;
-    getContainer().setCounterText(String.valueOf(mCounter));
+    container().get().setCounterText(String.valueOf(mCounter));
   }
 }
 ```
