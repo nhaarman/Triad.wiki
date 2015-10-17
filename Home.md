@@ -5,3 +5,4 @@ In these pages you can find detailed explanations on how to use Triad.
 - [[Presenter]]
 - [[View]]
 - [[Application Component]]
+- [[Adapter Views]]
