@@ -69,7 +69,7 @@ public class MyScreen extends Screen<ApplicationComponent> {
 The `Presenter` of a screen handles the logic and formats data for the `Container`. In this case, it manages the value of some counter:
 
 ```java
-class MyPresenter extends ScreenPresenter<ActivityComponent, MyContainer> {
+class MyPresenter extends Presenter<ActivityComponent, MyContainer> {
 
   private int mCounter;
 
