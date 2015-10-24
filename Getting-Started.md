@@ -112,7 +112,7 @@ The `View` class is shown to the user and displays the data it receives from the
 ```java
 public class MyView extends RelativeLayoutContainer<ActivityComponent, MyPresenter, MyContainer> implements MyContainer {
 
-  @InjectView(R.id.view_my_countertv)
+  @Bind(R.id.view_my_countertv)
   protected TextView mCounterTV;
 
   public MyView(Context context, AttributeSet attrs) {
@@ -153,7 +153,7 @@ These `View` classes get inflated by the Android system, after which Butter Knif
     android:id="@+id/view_my_incrementbutton"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_below="view_my_countertv"
+    android:layout_below="@id/view_my_countertv"
     android:layout_centerHorizontal="true" />
 
 </com.example.MyView>
