@@ -27,7 +27,7 @@ class CounterPresenter extends Presenter<ActivityComponent, MyContainer> {
   }
 
   @Override
-  public void onControlGained(MyContainer container) {
+  public void onControlGained(@NonNull MyContainer container, @NonNull ActivityComponent activityComponent) {
     container.setCounterText(String.valueOf(mCounter));
   }
 
