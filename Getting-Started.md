@@ -12,7 +12,7 @@ dependencies {
 }
 ```
 
-If your using `appcompat-v7`, add `compile 'com.nhaarman:triad-appcompat-v7:x.x.x'` as a dependency as well.
+If you're using `appcompat-v7`, add `compile 'com.nhaarman:triad-appcompat-v7:x.x.x'` as a dependency as well.
 
 ## A Triad Application
 
