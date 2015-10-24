@@ -104,7 +104,7 @@ class NotePresenter extends Presenter<ActivityComponent, NoteContainer> {
   @NonNull
   private final Note mNote;
 
-  NotePresenter(@NonNull final Noteo note) {
+  NotePresenter(@NonNull final Note note) {
     mNote = note;
   }
 
