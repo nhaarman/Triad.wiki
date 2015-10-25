@@ -29,7 +29,7 @@ The `View` is instantiated by the Android system using the layout inflater. The 
 The `View` class itself must implement the `MyContainer` interface, and have at least the necessary constructors:
 
 ```java
-public class MyView extends RelativeLayoutContainer<MyPresenter, MyContainer> implements MyContainer {
+public class MyView extends RelativeLayoutContainer<MyPresenter, ActivityComponent> implements MyContainer {
 
   public MyView(Context context, AttributeSet attrs) {
     super(context, attrs);
@@ -47,7 +47,7 @@ public class MyView extends RelativeLayoutContainer<MyPresenter, MyContainer> im
 Child `View`s such as the `TextView` in the above example can be injected automatically using [Butter Knife](https://github.com/JakeWharton/butterknife):
 
 ```java
-public class MyView extends RelativeLayoutContainer<MyPresenter, MyContainer> implements MyContainer {
+public class MyView extends RelativeLayoutContainer<MyPresenter, ActivityComponent> implements MyContainer {
 
   /* ... */
 
