@@ -54,7 +54,7 @@ public class MyScreen extends Screen<ApplicationComponent> {
 
   @NonNull
   @Override
-  protected <P extends Presenter<?, ?>> Presenter<?, ?> createPresenter(@NonNull final Class<P> presenterClass) {
+  protected Presenter<?, ?> createPresenter(@NonNull final Class<? extends Presenter<?,?>> presenterClass) {
     if (presenterClass.equals(MyPresenter.class)) {
       return new MyPresenter();
     }
@@ -69,7 +69,7 @@ public class MyScreen extends Screen<ApplicationComponent> {
 The `Presenter` of a screen handles the logic and formats data for the `Container`. In this case, it manages the value of some counter:
 
 ```java
-class MyPresenter extends Presenter<ActivityComponent, MyContainer> {
+class MyPresenter extends Presenter<MyContainer, ActivityComponent> {
 
   private int mCounter;
 
@@ -110,7 +110,7 @@ interface MyContainer extends Container {
 The `View` class is shown to the user and displays the data it receives from the `Presenter` through the `Container` `interface`. It also passes any user interaction to the `Presenter`:
 
 ```java
-public class MyView extends RelativeLayoutContainer<ActivityComponent, MyPresenter, MyContainer> implements MyContainer {
+public class MyView extends RelativeLayoutContainer<MyPresenter, ActivityComponent> implements MyContainer {
 
   @Bind(R.id.view_my_countertv)
   protected TextView mCounterTV;
