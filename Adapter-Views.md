@@ -5,7 +5,7 @@ Triad makes dealing with `AdapterViews` such as `ListView` a bliss. Each item in
 Let's say we want to show a list of notes in a `NotesContainer`. Our `NotesPresenter` will fetch the notes from a repository, wrap them in Presenters, and forward them to the Container:
 
 ```java
-class NotesPresenter extends Presenter<ActivityComponent, NotesContainer> {
+class NotesPresenter extends Presenter<NotesContainer, ActivityComponent> {
 
   /**
    * Provides storage for our notes.
@@ -39,7 +39,7 @@ class NotesPresenter extends Presenter<ActivityComponent, NotesContainer> {
 Our Container extends `ListViewContainer`, and manages the `ListAdapter`:
 
 ```java
-public class NotesView extends ListViewContainer<ActivityComponent, NotesPresenter, NotesContainer> implements NotesContainer {
+public class NotesView extends ListViewContainer<NotesPresenter, ActivityComponent> implements NotesContainer {
 
   @NonNull
   private final NotesAdapter mAdapter;
@@ -99,7 +99,7 @@ public class NotesView extends ListViewContainer<ActivityComponent, NotesPresent
 The only thing left to do is to fill the `NoteContainer` when the `NotePresenter` gains control over it:
 
 ```java
-class NotePresenter extends Presenter<ActivityComponent, NoteContainer> {
+class NotePresenter extends Presenter<NoteContainer, ActivityComponent> {
 
   @NonNull
   private final Note mNote;
