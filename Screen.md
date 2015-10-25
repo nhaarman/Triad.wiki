@@ -10,7 +10,7 @@ public class MyScreen extends Screen<ApplicationComponent> {
 
   @NonNull
   @Override
-  protected <P extends Presenter<?, ?>> Presenter<?, ?> createPresenter(@NonNull final Class<P> presenterClass) {
+  protected Presenter<?, ?> createPresenter(@NonNull final Class<? extends Presenter<?, ?>> presenterClass) {
     if (presenterClass.equals(MyPresenter.class)) {
       return new MyPresenter();
     }
