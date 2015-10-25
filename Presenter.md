@@ -1,4 +1,4 @@
-The `Presenter` is the class that handles logic en passes data to the `View` via the `Container` interface.
+The `Presenter` is the class that handles logic and passes data to the `View` via the `Container` interface.
 
 ### Lifecycle
 
@@ -18,7 +18,7 @@ You can get a hold of the `Container` using `container()`, which returns an `Opt
 A simple `Presenter` class which keeps track of a counter is given below:
 
 ```java
-class CounterPresenter extends Presenter<ActivityComponent, MyContainer> {
+class CounterPresenter extends Presenter<MyContainer, ActivityComponent> {
 
   private int mCounter;
 
