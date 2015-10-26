@@ -19,7 +19,7 @@ The `View` is instantiated by the Android system using the layout inflater. The 
     android:id="@+id/view_my_button"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_below="view_my_textview"
+    android:layout_below="@id/view_my_textview"
     android:layout_centerHorizontal="true" />
 
 </com.example.MyView>
