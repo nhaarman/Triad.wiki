@@ -1,4 +1,4 @@
-Every screen or dialog in an application that uses Triad has one or multiple classes extending the `Screen` class. This class defines which layout to use, and creates the `Presenter` for the screen:
+Every screen in an application that uses Triad has one or multiple classes extending the `Screen` class. This class defines which layout to use, and creates the `Presenter` for the screen:
 
 ```java
 public class MyScreen extends Screen<ApplicationComponent> {
